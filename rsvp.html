@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>RSVP | Jimmy &amp; Courtney's Wedding</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="site-title" href="index.html">Jimmy &amp; Courtney's Wedding</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="details.html">Details</a>
+        <a href="rsvp.html" aria-current="page">RSVP</a>
+      </nav>
+    </header>
+
+    <main class="page">
+      <div class="event">
+        <strong>May 15th, 2027</strong><br>
+        The Baltimore Streetcar Museum<br>
+        1901 Falls Rd, Baltimore, MD 21211<br>
+        Attire: Unrestricted
+      </div>
+
+      <div class="streetcar-track">
+        <button class="streetcar" type="button" aria-label="Ring the streetcar horn" title="Ring the streetcar horn">🚋</button>
+      </div>
+
+      <form
+        id="rsvp-form"
+        action="https://docs.google.com/forms/d/e/1FAIpQLSdncNPX1lgrG7CZsSCKFS7b0Aq_gamnfhP5YzEnTyxgdIxKkQ/formResponse"
+        method="post"
+        target="response-frame"
+      >
+        <div class="question">
+          <label for="full-name">Full Name *</label>
+          <input id="full-name" name="entry.1873761407" type="text" autocomplete="name" required>
+        </div>
+
+        <fieldset class="question">
+          <legend>Will you be able to attend? *</legend>
+          <label class="answer"><input name="entry.877086558" type="radio" value="Yes" required> Yes</label>
+          <label class="answer"><input name="entry.877086558" type="radio" value="No" required> No</label>
+        </fieldset>
+
+        <div class="question" id="attending-details" hidden>
+          <label for="group-size">Including yourself, how many people in your group will be attending? *</label>
+          <input id="group-size" name="entry.764195993" type="number" min="1" max="9" step="1" required disabled>
+        </div>
+
+        <div class="question" id="dietary-question" hidden>
+          <label for="dietary-restrictions">We will be getting restaurant catering and having dinner buffet style. There will be options for various diet types. Do you have any specific restrictions we should know about?</label>
+          <textarea id="dietary-restrictions" name="entry.1201005578" disabled></textarea>
+        </div>
+
+        <fieldset class="question" id="streetcar-question" hidden>
+          <legend>What's your favorite streetcar?</legend>
+          <ul class="cars">
+            <li>
+              <label class="car">
+                <img src="streetcar-images/car-417-1888.jpg" alt="">
+                <span class="car-answer"><input name="entry.795621075" type="radio" value="Car 417 [Year 1888]" disabled>Car 417 [Year 1888]</span>
+              </label>
+            </li>
+            <li>
+              <label class="car">
+                <img src="streetcar-images/car-2187-1948.jpg" alt="">
+                <span class="car-answer"><input name="entry.795621075" type="radio" value="Car 2187 [Year 1948]" disabled>Car 2187 [Year 1948]</span>
+              </label>
+            </li>
+            <li>
+              <label class="car">
+                <img src="streetcar-images/car-c-145-1923.jpg" alt="">
+                <span class="car-answer"><input name="entry.795621075" type="radio" value="Car C-145 [Year 1923]" disabled>Car C-145 [Year 1923]</span>
+              </label>
+            </li>
+            <li>
+              <label class="car">
+                <img src="streetcar-images/car-264-1900.jpg" alt="">
+                <span class="car-answer"><input name="entry.795621075" type="radio" value="Car 264 [Year 1900]" disabled>Car 264 [Year 1900]</span>
+              </label>
+            </li>
+            <li>
+              <label class="car">
+                <img src="streetcar-images/car-1164-1902.jpg" alt="">
+                <span class="car-answer"><input name="entry.795621075" type="radio" value="Car 1164 [Year 1902]" disabled>Car 1164 [Year 1902]</span>
+              </label>
+            </li>
+            <li>
+              <label class="car">
+                <img src="streetcar-images/car-2168-1948.jpg" alt="">
+                <span class="car-answer"><input name="entry.795621075" type="radio" value="Car 2168 [Year 1948]" disabled>Car 2168 [Year 1948]</span>
+              </label>
+            </li>
+            <li>
+              <label class="car">
+                <img src="streetcar-images/car-7407-1944.jpg" alt="">
+                <span class="car-answer"><input name="entry.795621075" type="radio" value="Car 7407 [Year 1944]" disabled>Car 7407 [Year 1944]</span>
+              </label>
+            </li>
+            <li>
+              <label class="car">
+                <img src="streetcar-images/car-6119-1930.jpg" alt="">
+                <span class="car-answer"><input name="entry.795621075" type="radio" value="Car 6119 [Year 1930]" disabled>Car 6119 [Year 1930]</span>
+              </label>
+            </li>
+            <li>
+              <label class="car">
+                <img src="streetcar-images/car-4533-1904.jpg" alt="">
+                <span class="car-answer"><input name="entry.795621075" type="radio" value="Car 4533 [Year 1904]" disabled>Car 4533 [Year 1904]</span>
+              </label>
+            </li>
+            <li>
+              <label class="car">
+                <img src="streetcar-images/car-554-1896.jpg" alt="">
+                <span class="car-answer"><input name="entry.795621075" type="radio" value="Car 554 [Year 1896]" disabled>Car 554 [Year 1896]</span>
+              </label>
+            </li>
+          </ul>
+        </fieldset>
+
+        <button type="submit">Submit RSVP</button>
+        <p id="submit-status" role="status" aria-live="polite"></p>
+      </form>
+    </main>
+
+    <iframe id="response-frame" name="response-frame" title="Google Forms response" aria-hidden="true" tabindex="-1"></iframe>
+
+    <script>
+      const streetcarList = document.querySelector(".cars");
+      const streetcarChoices = [...streetcarList.children];
+      for (let index = streetcarChoices.length - 1; index > 0; index--) {
+        const randomIndex = Math.floor(Math.random() * (index + 1));
+        [streetcarChoices[index], streetcarChoices[randomIndex]] = [
+          streetcarChoices[randomIndex],
+          streetcarChoices[index],
+        ];
+      }
+      streetcarChoices.forEach((choice) => streetcarList.append(choice));
+
+      const form = document.querySelector("#rsvp-form");
+      const submitButton = form.querySelector('button[type="submit"]');
+      const responseFrame = document.querySelector("#response-frame");
+      const attendanceInputs = document.querySelectorAll('input[name="entry.877086558"]');
+      const attendingDetails = document.querySelector("#attending-details");
+      const dietaryQuestion = document.querySelector("#dietary-question");
+      const streetcarQuestion = document.querySelector("#streetcar-question");
+      const followUpQuestions = [attendingDetails, dietaryQuestion, streetcarQuestion];
+      const followUpInputs = followUpQuestions.flatMap((question) =>
+        [...question.querySelectorAll("input, textarea")]
+      );
+      const submitStatus = document.querySelector("#submit-status");
+      const audioContext = window.AudioContext ? new AudioContext() : null;
+      const chuggaSound = new Audio("sound-effects/chugga-chugga.mp3");
+      const chooSound = new Audio("sound-effects/choo-choo.mp3");
+      chuggaSound.preload = "auto";
+      chooSound.preload = "auto";
+      const soundBuffersReady = audioContext
+        ? Promise.all(
+            ["sound-effects/chugga-chugga.mp3", "sound-effects/choo-choo.mp3"].map(
+              async (url) => {
+                const response = await fetch(url);
+                if (!response.ok) {
+                  throw new Error(`Could not load ${url}: ${response.status}`);
+                }
+                return audioContext.decodeAudioData(await response.arrayBuffer());
+              }
+            )
+          )
+            .then(([chuggaBuffer, chooBuffer]) => ({ chuggaBuffer, chooBuffer }))
+            .catch((error) => ({ error }))
+        : Promise.resolve({ error: new Error("Web Audio is unavailable.") });
+      let waitingForResponse = false;
+      let responseReceived = false;
+      let chuggaShouldPlay = false;
+      let hasSubmitted = false;
+      let chuggaFinished = false;
+      let chooHasStarted = false;
+      let audioMode = "idle";
+      let chuggaSource;
+      let chooBuffer;
+
+      chuggaSound.addEventListener("ended", () => {
+        if (responseReceived && audioMode === "html") {
+          chuggaFinished = true;
+          completeResponse();
+        }
+      });
+
+      function startChuggaSound() {
+        chuggaShouldPlay = true;
+        if (!audioContext) {
+          startHtmlChuggaSound();
+          return;
+        }
+
+        audioMode = "loading";
+        audioContext.resume().then(async () => {
+          const sounds = await soundBuffersReady;
+          if (sounds.error) {
+            throw sounds.error;
+          }
+          if (!chuggaShouldPlay) {
+            return;
+          }
+
+          audioMode = "web-audio";
+          chooBuffer = sounds.chooBuffer;
+          chuggaSource = audioContext.createBufferSource();
+          chuggaSource.buffer = sounds.chuggaBuffer;
+          chuggaSource.loop = !responseReceived;
+          chuggaSource.connect(audioContext.destination);
+          chuggaSource.onended = () => {
+            chuggaSource = undefined;
+            chuggaFinished = true;
+            completeResponse();
+          };
+          chuggaSource.start();
+        }).catch((error) => {
+          console.error("Could not play the chugga sound.", error);
+          startHtmlChuggaSound();
+        });
+      }
+
+      function startHtmlChuggaSound() {
+        audioMode = "html";
+        chuggaSound.loop = !responseReceived;
+        chuggaSound.currentTime = 0;
+        chuggaSound.play().catch((error) => {
+          chuggaShouldPlay = false;
+          chuggaFinished = true;
+          console.error("Could not play the chugga sound.", error);
+          if (waitingForResponse) {
+            submitStatus.textContent = "Submitting your RSVP... The chugga sound could not be played.";
+          }
+          if (responseReceived) {
+            completeResponse();
+          }
+        });
+      }
+
+      function completeResponse() {
+        if (!responseReceived || !chuggaFinished || chooHasStarted) {
+          return;
+        }
+
+        chooHasStarted = true;
+        waitingForResponse = false;
+        responseReceived = false;
+        chuggaShouldPlay = false;
+        if (audioMode === "html") {
+          chuggaSound.pause();
+          chuggaSound.currentTime = 0;
+          playChooSound();
+        } else if (audioMode === "web-audio") {
+          const chooSource = audioContext.createBufferSource();
+          chooSource.buffer = chooBuffer;
+          chooSource.connect(audioContext.destination);
+          chooSource.start();
+        } else {
+          playChooSound();
+        }
+
+        submitStatus.textContent = "Thanks! Your RSVP was recorded. ";
+        const detailsLink = document.createElement("a");
+        detailsLink.href = "details.html";
+        detailsLink.textContent = "View wedding details";
+        submitStatus.append(detailsLink);
+      }
+
+      function playChooSound() {
+        chooSound.currentTime = 0;
+        chooSound.play().catch((error) => {
+          console.error("Could not play the Choo Choo sound.", error);
+          submitStatus.append(" The confirmation sound could not be played.");
+        });
+      }
+
+      function updateAttendanceDetails() {
+        const isAttending =
+          document.querySelector('input[name="entry.877086558"]:checked')?.value === "Yes";
+        followUpQuestions.forEach((question) => {
+          question.hidden = !isAttending;
+        });
+        followUpInputs.forEach((input) => {
+          input.disabled = !isAttending;
+        });
+      }
+
+      attendanceInputs.forEach((input) => {
+        input.addEventListener("change", updateAttendanceDetails);
+      });
+
+      form.addEventListener("submit", (event) => {
+        if (hasSubmitted) {
+          event.preventDefault();
+          return;
+        }
+        hasSubmitted = true;
+        submitButton.disabled = true;
+        waitingForResponse = true;
+        chuggaFinished = false;
+        chooHasStarted = false;
+        submitStatus.textContent = "Submitting your RSVP...";
+        startChuggaSound();
+      });
+
+      responseFrame.addEventListener("load", () => {
+        if (!waitingForResponse) {
+          return;
+        }
+        waitingForResponse = false;
+        responseReceived = true;
+        if (audioMode === "web-audio") {
+          if (chuggaSource) {
+            chuggaSource.loop = false;
+          }
+          if (chuggaFinished) {
+            completeResponse();
+          }
+        } else if (audioMode === "html") {
+          chuggaSound.loop = false;
+          if (!chuggaShouldPlay || chuggaSound.ended) {
+            chuggaFinished = true;
+            completeResponse();
+          }
+        } else if (!chuggaShouldPlay) {
+          chuggaFinished = true;
+          completeResponse();
+        }
+      });
+    </script>
+    <script src="site.js"></script>
+  </body>
+</html>
