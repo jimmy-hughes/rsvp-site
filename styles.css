@@ -145,10 +145,26 @@ h2 {
 
 .home-photo {
   display: block;
-  width: min(100%, 440px);
+  width: 100%;
   height: auto;
-  margin: 20px auto;
+  margin: 0;
   animation: photo-spin-in 4s ease-in-out both;
+}
+
+.home-photo-button {
+  display: block;
+  width: min(100%, 440px);
+  margin: 20px auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  line-height: 0;
+}
+
+.home-photo-button:focus-visible {
+  outline: 3px solid var(--secondary);
+  outline-offset: 4px;
 }
 
 .home-page {
@@ -305,7 +321,7 @@ legend {
   margin-right: 6px;
 }
 
-button:not(.streetcar) {
+button:not(.streetcar):not(.home-photo-button) {
   padding: 9px 16px;
   border: 1px solid var(--secondary);
   background: var(--secondary);
@@ -314,7 +330,7 @@ button:not(.streetcar) {
   font: bold 16px Arial, sans-serif;
 }
 
-button:not(.streetcar):hover {
+button:not(.streetcar):not(.home-photo-button):hover {
   background: var(--on-secondary);
   color: var(--secondary);
 }
@@ -345,10 +361,6 @@ button:not(.streetcar):hover {
   font: 42px/1 sans-serif;
   transform: rotate(270deg);
   animation: streetcar-roll 15s linear infinite;
-}
-
-.streetcar:hover {
-  filter: brightness(1.15);
 }
 
 .streetcar:focus-visible {

@@ -19,8 +19,8 @@
       <section class="home-intro">
         <h1>We're getting married!</h1>
         <nav class="home-actions" aria-label="Explore the wedding site">
-          <a class="action-link" href="details.html">Details</a>
-          <a class="action-link primary-action" href="rsvp.html">RSVP</a>
+          <a class="action-link" href="details.html" data-horn="details">Details</a>
+          <a class="action-link primary-action" href="rsvp.html" data-horn="rsvp">RSVP</a>
         </nav>
         <p class="home-date">May 15, 2027</p>
         <p>
@@ -33,7 +33,9 @@
       <div class="streetcar-track">
         <button class="streetcar" type="button" aria-label="Ring the streetcar horn" title="Ring the streetcar horn">🚋</button>
       </div>
-      <img class="home-photo" src="img/wedding.png" alt="Wedding photo">
+      <button class="home-photo-button" type="button" aria-label="Wedding photo, play the horn">
+        <img class="home-photo" src="img/wedding.png" alt="Wedding photo">
+      </button>
     </main>
 
     <script src="site.js"></script>
