@@ -34,7 +34,7 @@
         target="response-frame"
       >
         <div class="question">
-          <label for="full-name">Full Name *</label>
+          <label for="full-name">Name *</label>
           <input id="full-name" name="entry.1873761407" type="text" autocomplete="name" required>
         </div>
 
@@ -49,9 +49,21 @@
           <input id="group-size" name="entry.764195993" type="number" min="1" max="9" step="1" required disabled>
         </div>
 
+        <div class="question" id="attendee-names-question" hidden>
+          <label for="attendee-names">
+            List the people attending in your group:<span id="attendee-names-required" hidden> *</span>
+          </label>
+          <textarea id="attendee-names" name="entry.210385615" disabled></textarea>
+        </div>
+
         <div class="question" id="dietary-question" hidden>
-          <label for="dietary-restrictions">We will be getting restaurant catering and having dinner buffet style. There will be options for various diet types. Do you have any specific restrictions we should know about?</label>
+          <label for="dietary-restrictions">We will be getting restaurant catering and having dinner buffet style. Does anyone in your party have dietary restrictions, severe allergies, or accessibility needs we should plan for?</label>
           <textarea id="dietary-restrictions" name="entry.1201005578" disabled></textarea>
+        </div>
+
+        <div class="question" id="email-question" hidden>
+          <label for="contact-email">We will email additional wedding details in the spring. If you'd like to receive updates please provide an email below. All updates will also be posted in the Details section on this site.</label>
+          <input id="contact-email" name="entry.1225832381" type="email" autocomplete="email" disabled>
         </div>
 
         <fieldset class="question" id="streetcar-question" hidden>
@@ -144,9 +156,14 @@
       const responseFrame = document.querySelector("#response-frame");
       const attendanceInputs = document.querySelectorAll('input[name="entry.877086558"]');
       const attendingDetails = document.querySelector("#attending-details");
+      const groupSize = document.querySelector("#group-size");
+      const attendeeNamesQuestion = document.querySelector("#attendee-names-question");
+      const attendeeNames = document.querySelector("#attendee-names");
+      const attendeeNamesRequired = document.querySelector("#attendee-names-required");
       const dietaryQuestion = document.querySelector("#dietary-question");
+      const emailQuestion = document.querySelector("#email-question");
       const streetcarQuestion = document.querySelector("#streetcar-question");
-      const followUpQuestions = [attendingDetails, dietaryQuestion, streetcarQuestion];
+      const followUpQuestions = [attendingDetails, dietaryQuestion, emailQuestion, streetcarQuestion];
       const followUpInputs = followUpQuestions.flatMap((question) =>
         [...question.querySelectorAll("input, textarea")]
       );
@@ -286,11 +303,17 @@
         followUpInputs.forEach((input) => {
           input.disabled = !isAttending;
         });
+        const hasAdditionalGuests = isAttending && Number(groupSize.value) > 1;
+        attendeeNamesQuestion.hidden = !hasAdditionalGuests;
+        attendeeNames.disabled = !hasAdditionalGuests;
+        attendeeNames.required = hasAdditionalGuests;
+        attendeeNamesRequired.hidden = !hasAdditionalGuests;
       }
 
       attendanceInputs.forEach((input) => {
         input.addEventListener("change", updateAttendanceDetails);
       });
+      groupSize.addEventListener("input", updateAttendanceDetails);
 
       form.addEventListener("submit", (event) => {
         if (hasSubmitted) {

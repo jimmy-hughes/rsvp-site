@@ -214,6 +214,7 @@ h2 {
 
 .question input[type="text"],
 .question input[type="number"],
+.question input[type="email"],
 .question textarea {
   margin-right: auto;
   margin-left: 0;
@@ -227,6 +228,7 @@ legend {
 
 input[type="text"],
 input[type="number"],
+input[type="email"],
 textarea {
   display: block;
   width: 100%;
@@ -244,6 +246,7 @@ textarea {
 
 input[type="text"]:focus-visible,
 input[type="number"]:focus-visible,
+input[type="email"]:focus-visible,
 textarea:focus-visible {
   border-color: var(--secondary);
   outline: 3px solid rgb(30 102 73 / 18%);
@@ -257,7 +260,8 @@ textarea {
   resize: vertical;
 }
 
-input[type="radio"] {
+input[type="radio"],
+input[type="checkbox"] {
   accent-color: var(--secondary);
 }
 
