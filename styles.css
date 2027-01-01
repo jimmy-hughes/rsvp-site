@@ -461,12 +461,3 @@ address {
 
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .streetcar {
-    animation: none;
-  }
-
-  .home-photo {
-    animation: none;
-  }
-}
