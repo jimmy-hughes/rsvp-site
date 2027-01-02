@@ -204,6 +204,86 @@ h2 {
   padding: 14px;
 }
 
+.details-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  align-items: start;
+  gap: 28px;
+  margin: 24px auto 0;
+  text-align: left;
+}
+
+.details-info .info-section {
+  margin: 0 0 14px;
+}
+
+.faq-list {
+  margin: 0;
+}
+
+.faq-section {
+  text-align: left;
+}
+
+.faq-list div + div {
+  margin-top: 16px;
+}
+
+.faq-list dt {
+  font-weight: bold;
+}
+
+.faq-list dd {
+  margin: 4px 0 0;
+  line-height: 1.5;
+}
+
+.details-info .back-link {
+  margin-left: 14px;
+}
+
+.details-images {
+  display: grid;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.details-images figure,
+.details-video-card {
+  margin: 0;
+  padding: 8px;
+  border: 1px solid var(--input-border);
+  background: var(--input-background);
+}
+
+.details-video-card h3 {
+  margin: 6px 0 0;
+  font-size: inherit;
+  font-weight: normal;
+  text-align: center;
+}
+
+.details-images img {
+  display: block;
+  width: 100%;
+  max-height: 360px;
+  margin: auto;
+  object-fit: contain;
+}
+
+.details-images iframe {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  border: 0;
+  aspect-ratio: 16 / 9;
+}
+
+.details-images figcaption {
+  margin-top: 6px;
+  text-align: center;
+}
+
 #rsvp-form {
   text-align: left;
 }
@@ -428,6 +508,15 @@ address {
 @media (max-width: 700px) {
   body::before {
     display: none;
+  }
+
+  .details-layout {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .details-images {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
   }
 
   .streetcar-track {

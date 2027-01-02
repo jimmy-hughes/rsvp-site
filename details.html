@@ -15,33 +15,108 @@
       </nav>
     </header>
 
-    <main class="page">
+    <main class="page details-page">
       <h1>Wedding Details</h1>
-      <p class="event">We look forward to celebrating with you.</p>
 
       <div class="streetcar-track">
         <button class="streetcar" type="button" aria-label="Ring the streetcar horn" title="Ring the streetcar horn">🚋</button>
       </div>
 
-      <section class="info-section" aria-labelledby="when-heading">
-        <h2 id="when-heading">When</h2>
-        <p>Saturday, May 15, 2027</p>
-      </section>
+      <div class="details-layout">
+        <div class="details-info">
+          <section class="info-section" aria-labelledby="when-heading">
+            <h2 id="when-heading">When</h2>
+            <p>Saturday, May 15, 2027</p>
+            <p>Late afternoon to evening. (Specific times will be determined closer to the date.)</p>
+          </section>
 
-      <section class="info-section" aria-labelledby="where-heading">
-        <h2 id="where-heading">Where</h2>
-        <p>The Baltimore Streetcar Museum</p>
-        <address>1901 Falls Rd<br>Baltimore, MD 21211</address>
-      </section>
+          <section class="info-section" aria-labelledby="where-heading">
+            <h2 id="where-heading">Where</h2>
+            <p>The Baltimore Streetcar Museum</p>
+            <address>1901 Falls Rd<br>Baltimore, MD 21211</address>
+          </section>
 
-      <section class="info-section" aria-labelledby="attire-heading">
-        <h2 id="attire-heading">Attire</h2>
-        <p>Unrestricted</p>
-      </section>
+          <section class="info-section" aria-labelledby="hotel-heading">
+            <h2 id="hotel-heading">Hotel</h2>
+            <p>
+              Out of town guests can book a stay at nearby Hotel Ulysses. 
+              Please use this link to access our room block at a discounted rate:
+            </p>
+            <p>
+              <a
+                class="action-link primary-action"
+                href="https://be.synxis.com/?adult=1&amp;arrive=2027-05-14&amp;chain=5154&amp;child=0&amp;currency=USD&amp;depart=2027-05-16&amp;group=557358&amp;hotel=48339&amp;level=hotel&amp;locale=en-US&amp;productcurrency=USD&amp;rooms=1"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Book a room at Hotel Ulysses</a>
+            </p>
+          </section>
+
+          <section class="info-section faq-section" aria-labelledby="faq-heading">
+            <h2 id="faq-heading">FAQ</h2>
+            <dl class="faq-list">
+              <div>
+                <dt>Can I bring my children? They are <em>very</em> young.</dt>
+                <dd>Yes! Guests of all ages are welcome.</dd>
+              </div>
+              <div>
+                <dt>What is the dress code?</dt>
+                <dd>There's no dress code per se, just were something nice you wouldn't normally wear. Part of the ceremony will be held outdoors, so keep that in mind.</dd>
+              </div>
+              <div>
+                <dt>Will this be fun? I'm not sure if I want to come.</dt>
+                <dd>I cannot answer such questions. Life is what you make it. Look inward and reflect.</dd>
+              </div>
+              <div>
+                <dt>Where is the registry?</dt>
+                <dd>Thank you for the thought, but gifts are not necessary. We just want people to come and spend the day with us.</dd>
+              </div>
+            </dl>
+          </section>
+          
+        </div>
+
+        <div class="details-images" aria-label="Venue photos and history videos">
+          <figure>
+            <img src="img/bsm.jpg" alt="Streetcars at the Baltimore Streetcar Museum">
+            <figcaption>The Baltimore Streetcar Museum</figcaption>
+          </figure>
+          <section class="details-video-card" aria-labelledby="museum-video-heading">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/Cy_Vco1WMJ8"
+              title="History of the Baltimore Streetcar Museum"
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+            ></iframe>
+            <h3 id="museum-video-heading">History: The Baltimore Streetcar Museum</h3>
+          </section>
+          <figure>
+            <img src="img/ulysses.jpg" alt="Hotel Ulysses">
+            <figcaption>Hotel Ulysses</figcaption>
+          </figure>
+          <section class="details-video-card" aria-labelledby="hotel-video-heading">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/C1lQ7lPcKG4"
+              title="History of Hotel Ulysses"
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowfullscreen
+            ></iframe>
+            <h3 id="hotel-video-heading">History: Hotel Ulysses</h3>
+          </section>
+        </div>
+      </div>
 
       <p class="back-link">
         <a class="action-link primary-action" href="rsvp.html" data-horn="rsvp">RSVP</a>
       </p>
+
+      <section class="info-section" aria-label="More wedding details">
+        <p>More details will be posted as we sort them out.</p>
+      </section>
     </main>
 
     <script src="site.js"></script>
